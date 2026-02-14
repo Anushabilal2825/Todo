@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart To-Do | Next Gen Task Management</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>Smart To-Do</span>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item active" data-category="all">
+                    <i class="fas fa-list-ul"></i>
+                    <span>All Tasks</span>
+                </div>
+                <div class="nav-item" data-category="Health">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Health</span>
+                </div>
+                <div class="nav-item" data-category="Sports">
+                    <i class="fas fa-running"></i>
+                    <span>Sports</span>
+                </div>
+                <div class="nav-item" data-category="Household">
+                    <i class="fas fa-home"></i>
+                    <span>Household</span>
+                </div>
+                <div class="nav-item" data-category="Personal">
+                    <i class="fas fa-user"></i>
+                    <span>Personal</span>
+                </div>
+                <div class="nav-item" data-category="Work">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Work</span>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <!-- Focus Timer -->
+                <div class="timer-container">
+                    <div class="timer-display" id="timer-display">25:00</div>
+                    <div class="timer-controls">
+                        <button id="timer-start-btn" title="Start/Pause">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button id="timer-reset-btn" title="Reset">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                    <div class="timer-label">Focus Timer</div>
+                </div>
+                <div class="stats">
+                    <span id="task-count">0</span> Tasks Remaining
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search tasks...">
+                </div>
+                <div class="date-display">
+                    <span id="current-date">Sunday, Feb 8</span>
+                </div>
+            </header>
+
+            <section class="task-input-section">
+                <div class="input-glass">
+                    <input type="text" id="task-input"
+                        placeholder="Add a task... AI will auto-categorize (e.g., 'Go to gym' -> Sports)">
+                    <button id="add-task-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Task
+                    </button>
+                </div>
+            </section>
+
+            <section class="task-list-section">
+                <div class="list-header">
+                    <h2 id="category-title">All Tasks</h2>
+                    <div class="filter-controls">
+                        <select id="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="task-list" class="task-list">
+                    <!-- Tasks will be injected here by app.js -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Background Decoration -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+    <!-- Firebase SDK - Compatibility Version (v8) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <!-- App Scripts -->
+    <script src="firebase config.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
